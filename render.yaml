@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: fizzbuzz-blazor
+    runtime: static
+    buildCommand: bash build.sh
+    staticPublishPath: output/wwwroot
+    envVars:
+      - key: SKIP_INSTALL_DEPS
+        value: "true"
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
